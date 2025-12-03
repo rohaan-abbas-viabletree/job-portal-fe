@@ -1,0 +1,65 @@
+query CandidatesList(
+  $page: Int!
+  $pageSize: Int!
+  $filters: CandidateFiltersInput
+) {
+  candidates_connection(
+    pagination: { page: $page, pageSize: $pageSize }
+    sort: ["createdAt:desc"]
+    filters: $filters
+  ) {
+    nodes {
+      documentId
+      name
+      email
+      phoneNumber
+      gender
+      experience
+      availability
+      jobType
+      country
+      city
+      applyFor
+      createdAt
+      salaryExpectation
+      resume {
+        documentId
+        url
+        name
+        mime
+        size
+      }
+    }
+    pageInfo {
+      page
+      pageSize
+      pageCount
+      total
+    }
+  }
+}
+
+query CandidateById($documentId: ID!) {
+  candidate(documentId: $documentId) {
+    documentId
+    name
+    email
+    phoneNumber
+    gender
+    experience
+    availability
+    jobType
+    country
+    city
+    applyFor
+
+    createdAt
+    resume {
+      documentId
+      url
+      name
+      mime
+      size
+    }
+  }
+}

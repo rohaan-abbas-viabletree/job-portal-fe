@@ -1,0 +1,17 @@
+mutation CreateCandidate($data: CandidateInput!) {
+  createCandidate(data: $data) {
+    documentId
+  }
+}
+
+mutation UpdateCandidate($documentId: ID!, $data: CandidateInput!) {
+  updateCandidate(documentId: $documentId, data: $data) {
+    documentId
+  }
+}
+
+mutation DeleteCandidate($documentId: ID!) {
+  deleteCandidate(documentId: $documentId) {
+    documentId
+  }
+}

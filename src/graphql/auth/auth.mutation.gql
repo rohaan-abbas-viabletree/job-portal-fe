@@ -1,0 +1,21 @@
+mutation Login($input: UsersPermissionsLoginInput!) {
+  login(input: $input) {
+    user {
+      id
+      username
+      email
+    }
+    jwt
+  }
+}
+
+mutation Register($input: UsersPermissionsRegisterInput!) {
+  register(input: $input) {
+    user {
+      id
+      username
+      email
+    }
+    jwt
+  }
+}
